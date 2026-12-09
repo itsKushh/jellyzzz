@@ -16,6 +16,12 @@ https://raw.githubusercontent.com/itsKushh/jellyzzz/main/manifest.json
 
 Le serveur télécharge l’archive à l’installation. Pendant la lecture, le navigateur charge le script depuis votre propre serveur Jellyfin. Pour désinstaller, supprimez Jellyzzz dans le tableau de bord, redémarrez le serveur et rechargez le client.
 
+## Plugin actif, lune absente
+
+Dans un navigateur, ouvrez le lecteur depuis la page `web/index.html?jellyzzz=1` de votre serveur, en conservant son préfixe éventuel. Relancez une vidéo et affichez les commandes. Ce lien demande une nouvelle copie de la page qui initialise Jellyfin Web. Le menu apparaît à gauche des réglages vidéo.
+
+Si la lune reste absente, vérifiez dans les outils réseau du navigateur que le **document de navigation** contient une balise de script vers `../Jellyzzz/sleep.js`, que ce script est chargé et que `web/config.json` contient `JellyzzzSleep`. Le serveur peut livrer ces ressources correctement tandis qu’un onglet, un client web hébergé séparément ou un cache intermédiaire utilise encore une autre page d’entrée.
+
 ## Clients
 
 | Client | Disponibilité du bouton |
