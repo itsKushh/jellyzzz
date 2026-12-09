@@ -1,0 +1,65 @@
+/* Playback controls sit over video, including when the library theme is light. */
+#jellyzzz-panel {
+    color-scheme: dark;
+    color: #f4f4f5;
+    background: #232426;
+    border: 1px solid #535457;
+    border-radius: .55rem;
+    box-shadow: 0 .45rem 1.6rem #0007;
+    position: fixed;
+    inset: auto;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    width: min(19rem, calc(100vw - 1rem));
+    max-height: calc(100vh - 1rem);
+    overflow: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: .85rem;
+}
+#jellyzzz-panel > strong { margin: 0 0 .15rem; }
+#jellyzzz-panel .jellyzzz-presets, #jellyzzz-panel form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem;
+    margin: 0;
+}
+#jellyzzz-panel form {
+    border-top: 1px solid #ffffff26;
+    padding-top: .55rem;
+}
+#jellyzzz-panel label { grid-column: 1 / -1; color: #e0e0e2; }
+#jellyzzz-panel button, #jellyzzz-panel input {
+    appearance: none;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.6rem;
+    margin: 0;
+    padding: .45rem .65rem;
+    border: 1px solid #6a6b6d;
+    border-radius: .3rem !important;
+    background: #343537 !important;
+    color: #fafafa !important;
+    font: inherit;
+    line-height: 1.2;
+    box-shadow: none;
+    transform: none;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+#jellyzzz-panel button { cursor: pointer; }
+#jellyzzz-panel input { background: #191a1c !important; }
+#jellyzzz-panel input::placeholder { color: #c1c1c4; opacity: 1; }
+@media (hover: hover) {
+    #jellyzzz-panel button:hover, #jellyzzz-panel input:hover { background: #494a4d !important; border-color: #999; }
+}
+#jellyzzz-panel :is(button,input):focus-visible {
+    outline: 2px solid #8adfff;
+    outline-offset: 1px;
+}
+#jellyzzz-panel button:active { background: #52565a !important; }
+@media (prefers-reduced-motion: reduce) {
+    #jellyzzz-panel button, #jellyzzz-panel input { transition: none; }
+}

@@ -34,6 +34,11 @@ public sealed class Registration : IPluginServiceRegistrator
 [ApiController]
 public sealed class SleepScriptController : ControllerBase
 {
+    [HttpGet("Jellyzzz/sleep.css")]
+    public IActionResult Styles() => File(
+        typeof(Plugin).Assembly.GetManifestResourceStream("Jellyzzz.sleep.css")!,
+        "text/css; charset=utf-8");
+
     [HttpGet("Jellyzzz/sleep.js")]
     public IActionResult Script() => File(
         typeof(Plugin).Assembly.GetManifestResourceStream("Jellyzzz.sleep.js")!,
@@ -96,7 +101,7 @@ public sealed class WebClientFilter : IStartupFilter
                 {
                     int head = content.IndexOf("<head>", StringComparison.OrdinalIgnoreCase);
                     if (head >= 0)
-                        content = content.Insert(head + 6, "<script src=\"../Jellyzzz/sleep.js\"></script>");
+                        content = content.Insert(head + 6, "<script src=\"../Jellyzzz/sleep.js?v=1.1.0\"></script>");
                 }
 
                 var bytes = Encoding.UTF8.GetBytes(content);

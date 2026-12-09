@@ -1,6 +1,6 @@
 # Jellyzzz
 
-Un minuteur de sommeil pour le lecteur vidéo de Jellyfin 12.4. Touchez la lune près des réglages du lecteur. Choisissez 15, 30, 45 ou 60 minutes, saisissez une durée de 1 à 1 440 minutes, ou choisissez **Après mon épisode** ou **Après mon film**. La notification de Jellyfin confirme le choix. Rouvrez la lune pour consulter, remplacer ou annuler le minuteur.
+Un minuteur de sommeil pour le lecteur vidéo de Jellyfin 12.4. Touchez la lune juste avant le cœur dans la barre du lecteur. Choisissez 15, 30, 45 ou 60 minutes, saisissez une durée de 1 à 1 440 minutes, ou choisissez **Après mon épisode** ou **Après mon film**. La notification de Jellyfin confirme le choix. Rouvrez la lune pour consulter, remplacer ou annuler le minuteur.
 
 Une durée correspond au temps écoulé, pauses comprises. Le mode fin de vidéo suit le média même après un déplacement dans la vidéo. Jellyfin termine la lecture et enregistre la progression. Le choix reste local à la fenêtre du lecteur. Recharger la page le réinitialise. Si le système suspend complètement la WebView, un délai expiré est traité à sa reprise.
 
@@ -18,7 +18,7 @@ Le serveur télécharge l’archive à l’installation. Pendant la lecture, le 
 
 ## Plugin actif, lune absente
 
-Dans un navigateur, ouvrez le lecteur depuis la page `web/index.html?jellyzzz=1` de votre serveur, en conservant son préfixe éventuel. Relancez une vidéo et affichez les commandes. Ce lien demande une nouvelle copie de la page qui initialise Jellyfin Web. Le menu apparaît à gauche des réglages vidéo.
+Dans un navigateur, ouvrez le lecteur depuis la page `web/index.html?jellyzzz=1` de votre serveur, en conservant son préfixe éventuel. Relancez une vidéo et affichez les commandes. Ce lien demande une nouvelle copie de la page qui initialise Jellyfin Web. Le menu apparaît au-dessus de la lune, au début du groupe des actions vidéo.
 
 Si la lune reste absente, vérifiez dans les outils réseau du navigateur que le **document de navigation** contient une balise de script vers `../Jellyzzz/sleep.js`, que ce script est chargé et que `web/config.json` contient `JellyzzzSleep`. Le serveur peut livrer ces ressources correctement tandis qu’un onglet, un client web hébergé séparément ou un cache intermédiaire utilise encore une autre page d’entrée.
 

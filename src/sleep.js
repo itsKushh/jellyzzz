@@ -1,3 +1,9 @@
+// Resolve against the script URL to keep reverse-proxy base paths intact.
+const jellyzzzStyles = document.createElement('link');
+jellyzzzStyles.rel = 'stylesheet';
+jellyzzzStyles.href = new URL('sleep.css?v=1.1.0', document.currentScript.src).href;
+document.head.append(jellyzzzStyles);
+
 // Jellyfin Web calls this factory when it loads the plugins listed in config.json.
 window.JellyzzzSleep = () => class JellyzzzSleep {
     id = 'JellyzzzSleep';
@@ -68,22 +74,17 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
             const item = playback.currentItem(player);
             anchor = button;
             panel = document.createElement('div');
-            panel.className = 'dialog actionSheet';
+            panel.id = 'jellyzzz-panel';
+            panel.className = 'dialog';
             panel.setAttribute('role', 'dialog');
             panel.setAttribute('aria-label', title);
-            Object.assign(panel.style, {
-                position: 'fixed', inset: 'auto', margin: '0', zIndex: '100000',
-                display: 'flex', flexDirection: 'column', justifyContent: 'flex-start',
-                padding: '.6em', width: 'min(17em, calc(100vw - 2em))',
-                maxHeight: 'calc(100vh - 2em)', overflowY: 'auto', boxSizing: 'border-box'
-            });
-            function choice(text, run) {
+            function choice(text, run, container = panel) {
                 const b = document.createElement('button');
                 b.className = 'emby-button actionSheetMenuItem';
                 b.type = 'button';
                 b.textContent = text;
                 b.onclick = run;
-                panel.append(b);
+                container.append(b);
                 return b;
             }
             function armMinutes(minutes) {
@@ -102,7 +103,10 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
             heading.className = 'actionSheetTitle';
             heading.textContent = label();
             panel.append(heading);
-            [15, 30, 45, 60].forEach(minutes => choice(minutes + ' min', () => armMinutes(minutes)));
+            const presets = document.createElement('div');
+            presets.className = 'jellyzzz-presets';
+            panel.append(presets);
+            [15, 30, 45, 60].forEach(minutes => choice(minutes + ' min', () => armMinutes(minutes), presets));
             if (item && !player.getPlaylist && ['Episode', 'Movie'].includes(item.Type) && typeof playback._playNextAfterEnded === 'boolean') {
                 const endLabel = item.Type === 'Episode' ? 'Après mon épisode' : 'Après mon film';
                 choice(endLabel, () => {
@@ -121,12 +125,16 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
             const input = document.createElement('input');
             input.className = 'emby-input';
             Object.assign(input, { type: 'number', min: '1', max: '1440', step: '1', required: true,
-                inputMode: 'numeric', placeholder: 'Durée en minutes' });
+                inputMode: 'numeric', placeholder: '1–1440' });
             input.setAttribute('aria-label', 'Durée personnalisée en minutes');
             const submit = document.createElement('button');
             submit.className = 'emby-button raised';
             submit.textContent = 'Programmer';
-            form.append(input, submit);
+            const inputLabel = document.createElement('label');
+            input.id = 'jellyzzz-minutes';
+            inputLabel.htmlFor = input.id;
+            inputLabel.textContent = 'Durée en minutes';
+            form.append(inputLabel, input, submit);
             form.onsubmit = e => { e.preventDefault(); if (form.reportValidity()) armMinutes(input.valueAsNumber); };
             panel.append(form);
             if (timer) choice('Annuler le minuteur', () => { clear(); confirmChoice('Minuteur annulé'); });
@@ -150,7 +158,13 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
         function mount() {
             if (panel && !anchor.isConnected) close(false);
             for (const settings of document.querySelectorAll('#videoOsdPage .btnVideoOsdSettings')) {
-                if (settings.parentElement.querySelector('.jellyzzz-button')) continue;
+                const divider = settings.parentElement.querySelector(':scope > .osdTimeText');
+                if (!divider) continue;
+                const existing = settings.parentElement.querySelector(':scope > .jellyzzz-button');
+                if (existing) {
+                    if (divider.nextElementSibling !== existing) divider.after(existing);
+                    continue;
+                }
                 const button = settings.cloneNode(false);
                 button.classList.remove('btnVideoOsdSettings');
                 button.classList.add('jellyzzz-button', 'paper-icon-button-light');
@@ -158,12 +172,11 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
                 button.setAttribute('aria-haspopup', 'dialog');
                 button.setAttribute('aria-expanded', 'false');
                 const moon = document.createElement('span');
-                moon.className = 'largePaperIconButton';
+                moon.className = 'xlargePaperIconButton material-icons bedtime';
                 moon.setAttribute('aria-hidden', 'true');
-                moon.innerHTML = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor"><path d="M20.9 13A9 9 0 0 1 11 3.1a9 9 0 1 0 9.9 9.9Z"/></svg>';
                 button.append(moon);
                 button.onclick = e => { e.stopPropagation(); open(button); };
-                settings.before(button);
+                divider.after(button);
                 refreshButton();
             }
         }
