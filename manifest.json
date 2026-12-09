@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "25870455-25ca-462e-96db-6634032de27a",
+    "name": "Jellyzzz",
+    "owner": "itsKushh",
+    "category": "General",
+    "overview": "Minuteur de sommeil pour le lecteur vidéo.",
+    "description": "Arrêt après une durée ou à la fin du film ou de l’épisode.",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "Première version du minuteur de sommeil.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://raw.githubusercontent.com/itsKushh/jellyzzz/f9c536567fd1ea29dd9c0e3ce45f1bfed81505c7/dist/Jellyzzz-1.0.0.0.zip",
+        "checksum": "22b4dc519440a41256fa7bd5e8ce2e0c",
+        "timestamp": "2026-12-09T13:11:28.274877+00:00"
+      }
+    ]
+  }
+]
