@@ -22,7 +22,7 @@ public sealed class Plugin : BasePlugin
 
     public override string Name => "Jellyzzz";
     public override Guid Id => Guid.Parse("25870455-25ca-462e-96db-6634032de27a");
-    public override string Description => "Minuteur de sommeil pour le lecteur vidéo Jellyfin Web.";
+    public override string Description => "Sleep timer for the Jellyfin Web video player.";
 }
 
 public sealed class Registration : IPluginServiceRegistrator
@@ -101,7 +101,7 @@ public sealed class WebClientFilter : IStartupFilter
                 {
                     int head = content.IndexOf("<head>", StringComparison.OrdinalIgnoreCase);
                     if (head >= 0)
-                        content = content.Insert(head + 6, "<script src=\"../Jellyzzz/sleep.js?v=1.1.0\"></script>");
+                        content = content.Insert(head + 6, "<script src=\"../Jellyzzz/sleep.js?v=1.2.0\"></script>");
                 }
 
                 var bytes = Encoding.UTF8.GetBytes(content);

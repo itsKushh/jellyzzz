@@ -39,21 +39,21 @@
     min-height: 2.6rem;
     margin: 0;
     padding: .45rem .65rem;
-    border: 1px solid #6a6b6d;
-    border-radius: .3rem !important;
+    border: 0 !important;
+    border-radius: .55rem !important;
     background: #343537 !important;
     color: #fafafa !important;
     font: inherit;
     line-height: 1.2;
     box-shadow: none;
     transform: none;
-    transition: background-color 140ms ease, border-color 140ms ease;
+    transition: background-color 140ms ease;
 }
 #jellyzzz-panel button { cursor: pointer; }
 #jellyzzz-panel input { background: #191a1c !important; }
 #jellyzzz-panel input::placeholder { color: #c1c1c4; opacity: 1; }
 @media (hover: hover) {
-    #jellyzzz-panel button:hover, #jellyzzz-panel input:hover { background: #494a4d !important; border-color: #999; }
+    #jellyzzz-panel button:hover, #jellyzzz-panel input:hover { background: #494a4d !important; }
 }
 #jellyzzz-panel :is(button,input):focus-visible {
     outline: 2px solid #8adfff;

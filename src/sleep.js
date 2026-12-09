@@ -1,8 +1,89 @@
 // Resolve against the script URL to keep reverse-proxy base paths intact.
 const jellyzzzStyles = document.createElement('link');
 jellyzzzStyles.rel = 'stylesheet';
-jellyzzzStyles.href = new URL('sleep.css?v=1.1.0', document.currentScript.src).href;
+jellyzzzStyles.href = new URL('sleep.css?v=1.2.0', document.currentScript.src).href;
 document.head.append(jellyzzzStyles);
+
+const jellyzzzMessages = {
+    "en": {
+        "title": "Sleep timer",
+        "remaining": "Stop in {n} min",
+        "episode": "After this episode",
+        "movie": "After this movie",
+        "episodeSet": "Playback will stop after this episode",
+        "movieSet": "Playback will stop after this movie",
+        "minutes": "Duration in minutes",
+        "set": "Set timer",
+        "cancel": "Cancel timer",
+        "cancelled": "Sleep timer cancelled",
+        "failed": "Could not stop playback."
+    },
+    "fr": {
+        "title": "Minuteur de sommeil",
+        "remaining": "Arrêt dans {n} min",
+        "episode": "Après mon épisode",
+        "movie": "Après mon film",
+        "episodeSet": "Arrêt à la fin de cet épisode",
+        "movieSet": "Arrêt à la fin de ce film",
+        "minutes": "Durée en minutes",
+        "set": "Programmer",
+        "cancel": "Annuler le minuteur",
+        "cancelled": "Minuteur annulé",
+        "failed": "Impossible d’arrêter le lecteur."
+    },
+    "de": {
+        "title": "Einschlaftimer",
+        "remaining": "Stopp in {n} Min.",
+        "episode": "Nach dieser Folge",
+        "movie": "Nach diesem Film",
+        "episodeSet": "Wiedergabe endet nach dieser Folge",
+        "movieSet": "Wiedergabe endet nach diesem Film",
+        "minutes": "Dauer in Minuten",
+        "set": "Timer starten",
+        "cancel": "Timer abbrechen",
+        "cancelled": "Timer abgebrochen",
+        "failed": "Wiedergabe konnte nicht gestoppt werden."
+    },
+    "es": {
+        "title": "Temporizador de sueño",
+        "remaining": "Detener en {n} min",
+        "episode": "Después de este episodio",
+        "movie": "Después de esta película",
+        "episodeSet": "La reproducción se detendrá al terminar este episodio",
+        "movieSet": "La reproducción se detendrá al terminar esta película",
+        "minutes": "Duración en minutos",
+        "set": "Programar",
+        "cancel": "Cancelar temporizador",
+        "cancelled": "Temporizador cancelado",
+        "failed": "No se pudo detener la reproducción."
+    },
+    "it": {
+        "title": "Timer di spegnimento",
+        "remaining": "Arresto tra {n} min",
+        "episode": "Dopo questo episodio",
+        "movie": "Dopo questo film",
+        "episodeSet": "La riproduzione terminerà dopo questo episodio",
+        "movieSet": "La riproduzione terminerà dopo questo film",
+        "minutes": "Durata in minuti",
+        "set": "Imposta timer",
+        "cancel": "Annulla timer",
+        "cancelled": "Timer annullato",
+        "failed": "Impossibile interrompere la riproduzione."
+    },
+    "pt": {
+        "title": "Temporizador de sono",
+        "remaining": "Parar em {n} min",
+        "episode": "Após este episódio",
+        "movie": "Após este filme",
+        "episodeSet": "A reprodução terminará após este episódio",
+        "movieSet": "A reprodução terminará após este filme",
+        "minutes": "Duração em minutos",
+        "set": "Programar",
+        "cancel": "Cancelar temporizador",
+        "cancelled": "Temporizador cancelado",
+        "failed": "Não foi possível parar a reprodução."
+    }
+};
 
 // Jellyfin Web calls this factory when it loads the plugins listed in config.json.
 window.JellyzzzSleep = () => class JellyzzzSleep {
@@ -14,16 +95,26 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
         let timeout;
         let panel;
         let anchor;
-        const title = 'Minuteur de sommeil';
+        function messages() {
+            const language = document.documentElement.lang.toLowerCase().split('-')[0];
+            return jellyzzzMessages[language] || jellyzzzMessages.en;
+        }
+
+        function durationText(minutes) {
+            return messages().remaining.replace('{n}', minutes.toLocaleString(document.documentElement.lang || 'en'));
+        }
 
         function label() {
-            if (!timer) return title;
-            if (timer.endLabel) return timer.endLabel;
-            return 'Arrêt dans ' + Math.max(0, Math.ceil((timer.deadline - Date.now()) / 60000)) + ' min';
+            if (!timer) return messages().title;
+            if (timer.endLabel) return messages()[timer.endLabel];
+            return durationText(Math.max(0, Math.ceil((timer.deadline - Date.now()) / 60000)));
         }
 
         function refreshButton() {
             for (const button of document.querySelectorAll('.jellyzzz-button')) {
+                const icon = button.querySelector('.material-icons');
+                icon.classList.toggle('bedtime_off', !!timer);
+                icon.classList.toggle('bedtime', !timer);
                 button.title = label();
                 button.setAttribute('aria-label', label());
                 button.style.color = timer ? 'var(--jf-palette-primary-main, #00a4dc)' : '';
@@ -47,7 +138,7 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
             const player = playback.getCurrentPlayer();
             clear();
             if (player?.isLocalPlayer && playback.currentItem(player)) {
-                Promise.resolve(playback.stop(player)).catch(() => toast('Impossible d’arrêter le lecteur.'));
+                Promise.resolve(playback.stop(player)).catch(() => toast(messages().failed));
             }
         }
 
@@ -77,7 +168,7 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
             panel.id = 'jellyzzz-panel';
             panel.className = 'dialog';
             panel.setAttribute('role', 'dialog');
-            panel.setAttribute('aria-label', title);
+            panel.setAttribute('aria-label', messages().title);
             function choice(text, run, container = panel) {
                 const b = document.createElement('button');
                 b.className = 'emby-button actionSheetMenuItem';
@@ -91,7 +182,7 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
                 clear();
                 timer = { deadline: Date.now() + minutes * 60000 };
                 timeout = setTimeout(expire, minutes * 60000);
-                confirmChoice('Arrêt dans ' + minutes + ' min');
+                confirmChoice(durationText(minutes));
             }
             function confirmChoice(message) {
                 refreshButton();
@@ -108,8 +199,8 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
             panel.append(presets);
             [15, 30, 45, 60].forEach(minutes => choice(minutes + ' min', () => armMinutes(minutes), presets));
             if (item && !player.getPlaylist && ['Episode', 'Movie'].includes(item.Type) && typeof playback._playNextAfterEnded === 'boolean') {
-                const endLabel = item.Type === 'Episode' ? 'Après mon épisode' : 'Après mon film';
-                choice(endLabel, () => {
+                const endLabel = item.Type === 'Episode' ? 'episode' : 'movie';
+                choice(messages()[endLabel], () => {
                     if (player !== playback.getCurrentPlayer() || item.Id !== playback.currentItem(player)?.Id) {
                         close();
                         return;
@@ -117,7 +208,7 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
                     clear();
                     timer = { player, itemId: item.Id, previousAutoplay: playback._playNextAfterEnded, endLabel };
                     playback._playNextAfterEnded = false;
-                    confirmChoice('Arrêt à la fin de ' + (item.Type === 'Episode' ? 'cet épisode' : 'ce film'));
+                    confirmChoice(messages()[endLabel + 'Set']);
                 });
             }
 
@@ -126,18 +217,18 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
             input.className = 'emby-input';
             Object.assign(input, { type: 'number', min: '1', max: '1440', step: '1', required: true,
                 inputMode: 'numeric', placeholder: '1–1440' });
-            input.setAttribute('aria-label', 'Durée personnalisée en minutes');
+            input.setAttribute('aria-label', messages().minutes);
             const submit = document.createElement('button');
             submit.className = 'emby-button raised';
-            submit.textContent = 'Programmer';
+            submit.textContent = messages().set;
             const inputLabel = document.createElement('label');
             input.id = 'jellyzzz-minutes';
             inputLabel.htmlFor = input.id;
-            inputLabel.textContent = 'Durée en minutes';
+            inputLabel.textContent = messages().minutes;
             form.append(inputLabel, input, submit);
             form.onsubmit = e => { e.preventDefault(); if (form.reportValidity()) armMinutes(input.valueAsNumber); };
             panel.append(form);
-            if (timer) choice('Annuler le minuteur', () => { clear(); confirmChoice('Minuteur annulé'); });
+            if (timer) choice(messages().cancel, () => { clear(); confirmChoice(messages().cancelled); });
             panel.onkeydown = e => {
                 e.stopPropagation();
                 if (e.key === 'Escape') { e.preventDefault(); close(); }
@@ -193,6 +284,10 @@ window.JellyzzzSleep = () => class JellyzzzSleep {
         document.addEventListener('visibilitychange', expire);
         window.addEventListener('pageshow', expire);
         window.addEventListener('resize', position);
+        new MutationObserver(() => {
+            close(false);
+            refreshButton();
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
         new MutationObserver(mount).observe(document.body, { childList: true, subtree: true });
         mount();
     }
