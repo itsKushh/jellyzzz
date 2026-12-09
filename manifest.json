@@ -5,12 +5,20 @@
     "owner": "itsKushh",
     "imageUrl": "https://raw.githubusercontent.com/itsKushh/jellyzzz/main/assets/banners/veilleuse.jpg",
     "category": "General",
-    "overview": "Minuteur de sommeil pour le lecteur vidéo.",
-    "description": "Arrêt après une durée ou à la fin du film ou de l’épisode.",
+    "overview": "Sleep timer for the Jellyfin video player.",
+    "description": "Stop playback after a duration or at the end of the current episode or movie.",
     "versions": [
       {
+        "version": "1.2.0.0",
+        "changelog": "Active timers show a crossed-out moon. Rounded, borderless controls and automatic client language selection in six languages.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://raw.githubusercontent.com/itsKushh/jellyzzz/64b3bf669c9c6d8133eba154c3788c095b6b5535/dist/Jellyzzz-1.2.0.0.zip",
+        "checksum": "c71bbeb3f2dd88a26f2e2a97f9cd0890",
+        "timestamp": "2026-12-09T15:50:01.173071+00:00"
+      },
+      {
         "version": "1.1.0.0",
-        "changelog": "Lune de taille native avant le bouton J’aime. Menu espacé, contraste et survol corrigés.",
+        "changelog": "Native-sized moon next to Favorites, with improved menu spacing, contrast and hover states.",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://raw.githubusercontent.com/itsKushh/jellyzzz/8647dd3619391a892933a8773c088953a697fdd2/dist/Jellyzzz-1.1.0.0.zip",
         "checksum": "aef104029a4749e7f44b1688f8eccef5",
@@ -18,7 +26,7 @@
       },
       {
         "version": "1.0.0.0",
-        "changelog": "Première version du minuteur de sommeil.",
+        "changelog": "Initial sleep timer release.",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://raw.githubusercontent.com/itsKushh/jellyzzz/f9c536567fd1ea29dd9c0e3ce45f1bfed81505c7/dist/Jellyzzz-1.0.0.0.zip",
         "checksum": "22b4dc519440a41256fa7bd5e8ce2e0c",
