@@ -9,6 +9,14 @@
     "description": "Arrêt après une durée ou à la fin du film ou de l’épisode.",
     "versions": [
       {
+        "version": "1.1.0.0",
+        "changelog": "Lune de taille native avant le bouton J’aime. Menu espacé, contraste et survol corrigés.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://raw.githubusercontent.com/itsKushh/jellyzzz/8647dd3619391a892933a8773c088953a697fdd2/dist/Jellyzzz-1.1.0.0.zip",
+        "checksum": "aef104029a4749e7f44b1688f8eccef5",
+        "timestamp": "2026-12-09T15:24:44.307822+00:00"
+      },
+      {
         "version": "1.0.0.0",
         "changelog": "Première version du minuteur de sommeil.",
         "targetAbi": "12.4.0.0",
