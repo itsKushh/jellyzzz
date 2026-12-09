@@ -7,7 +7,7 @@ Une durée correspond au temps écoulé, pauses comprises. Le mode fin de vidéo
 ## Installation
 
 1. Dans le tableau de bord administrateur, ouvrez **Extensions / Plugins → Dépôts**, ajoutez un dépôt nommé **Jellyzzz** et enregistrez l’URL ci-dessous.
-2. Dans le catalogue, installez **Jellyzzz**. Redémarrez le serveur puis rechargez le client web ou relancez l’application.
+2. Revenez dans **Extensions**. Le filtre de statut affiche **Installé** par défaut. Choisissez **Disponible** dans le premier groupe de filtres et **Tout** dans les catégories. Recherchez **Jellyzzz**, ouvrez sa fiche et installez-le. Redémarrez le serveur puis rechargez le client web ou relancez l’application.
 3. Lancez une vidéo et ouvrez ses commandes pour afficher la lune.
 
 ```text
